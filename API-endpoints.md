@@ -1,4 +1,4 @@
-Below are listed the endpoints for the internal API.
+Below are listed the endpoints for the internal API. Speak to Tom to obtain an API key.
 
 #### Create mod entry
 
