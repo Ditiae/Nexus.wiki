@@ -121,4 +121,4 @@ If a parameter should be a Boolean, it can be one of the following:
 - "1"
 - "0"
 - "true" in any capitalisation
-- "false" in any capitalisati
+- "false" in any capitalisation
