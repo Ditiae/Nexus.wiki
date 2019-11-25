@@ -1,3 +1,6 @@
+* [Specifying a parameter as NULL](https://github.com/Wea1thRS/Nexus/wiki/API-endpoints#specifying-a-parameter-as-null)
+* [Specifying a parameter as Boolean](https://github.com/Wea1thRS/Nexus/wiki/API-endpoints#specifying-a-parameter-as-boolean)
+
 Below are listed the endpoints for the internal API. Speak to Tom to obtain an API key.
 
 #### Create mod entry
