@@ -58,7 +58,7 @@ Parameters:
 - `uploaded_time` - must be an integer timestamp if specified in request
 - `key` - **required**. Internal API authentication key.
 
-#### Retrieve a mod entry
+#### Retrieve file and mod IDs for mod entry
 
 Endpoint - https://arch.tdpain.net/api/nexusmod/select/
 
