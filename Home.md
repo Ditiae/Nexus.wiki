@@ -1,1 +1,1 @@
-### Welcome to the Nexusmods arhive project Wiki
+### Welcome to the Nexusmods archive project Wiki
