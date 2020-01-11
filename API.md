@@ -1,3 +1,5 @@
+*For a rundown of API endpoints, see [this page](https://github.com/Wea1thRS/Nexus/wiki/API-endpoints)*
+
 ### Deploying on Apache
 
 *Requires Python 3.7 or above*
@@ -40,4 +42,22 @@ The main API has its own error logging in combination with what Apache will log 
 There are numerous helper functions in the script with are used in a lot of functions used for requests. Each of these has a fairly self explanatory name, or is fairly explanatory. There are a couple of notable functions:
 
 - error_frame
-  - error_frame will generate JSON for a response based on an error message, a HTTP code and a 
+
+  - error_frame will generate JSON for a response based on an error message and a HTTP code. The format returned is an instance of `app.response_class` from Flask, and that can be returned from a request function with the right MIME types and a couple of other bits and pieces.
+
+- success_frame
+
+  - success_frame will do the same as error_frame, with the exception that it's for successes. If you There is an option for returning a dictionary or list as part of the response JSON, which can be passed to the function through `content`.
+
+- all the check_*x* functions
+
+  - These functions are used for input validation in request functions. They will return true if the validation is successful, and the relevant error if they fail. As a result they should be used as follows:
+
+    ```python
+    # check integers are valid
+    ci = check_integer(["file_id", "size_kb", "uploaded_time"], inputs)
+    if ci is not True:
+        return ci
+    ```
+
+    The first argument should be a list of fields that should match the conditions set out in the function, and the second argument is a dictionary of all POST arguments that have been sent, generated with the organise_inputs function which deals with raw POST data. The exception to this rule is check_required, which should be passed the raw POST data specifically.
