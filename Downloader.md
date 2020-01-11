@@ -1,6 +1,6 @@
-**Requirements**: [Python 3.7](https://www.python.org/downloads/) or above
+### Setup
 
-**Setup**:
+*Requirements: [Python 3.7](https://www.python.org/downloads/) or above*
 
 1. Run `pip install -r requirements.txt` to install all required dependencies (or `pip3` on Linux).
 2. Copy settings.json.example to settings.json, remove the first line, and fill in the appropriate details.
