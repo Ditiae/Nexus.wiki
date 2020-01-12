@@ -1,5 +1,9 @@
 *For a rundown of API endpoints, see [this page](https://github.com/Wea1thRS/Nexus/wiki/API-endpoints)*
 
+### Purpose
+
+The purpose of the API is to provide an interface between the database and the outside world in a controlled fashion.
+
 ### Deploying on Apache
 
 *Requires Python 3.7 or above*
