@@ -41,7 +41,7 @@ The purpose of the API is to provide an interface between the database and the o
 
 ### Script rundown
 
-The main API has its own error logging in combination with what Apache will log for you. Any failures or breakages will be logged in a file in the same directory as `api.py` (herein referred to as the script) called `error.log`.
+All error logging is performed automatically by Apache.
 
 There are numerous helper functions in the script with are used in a lot of functions used for requests. Each of these has a fairly self explanatory name, or is fairly explanatory. There are a couple of notable functions:
 
