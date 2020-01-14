@@ -5,7 +5,7 @@ Below are listed the endpoints for the internal API. Speak to Tom to obtain an A
 
 #### Create mod entry
 
-Endpoint - https://arch.tdpain.net/api/nexusmod/create/
+Endpoint - https://www.tdpain.net/nexusapi/create/
 
 Method - POST
 
@@ -37,7 +37,7 @@ Parameters:
 - `UNDER MODERATION`
 - `NON`
 
-Endpoint - https://arch.tdpain.net/api/nexusmod/update/
+Endpoint - https://www.tdpain.net/nexusapi/update/
 
 Method - POST
 
@@ -60,7 +60,7 @@ Parameters:
 
 #### Retrieve file and mod IDs for mod entry
 
-Endpoint - https://arch.tdpain.net/api/nexusmod/select/
+Endpoint - [https://www.tdpain.net/nexusapi/select/](https://www.tdpain.net/nexusapi/select/)
 
 Method - POST
 
@@ -73,7 +73,7 @@ Parameters:
 
 #### Add download link to mod entry
 
-Endpoint - https://arch.tdpain.net/api/nexusmod/link/add/
+Endpoint - https://www.tdpain.net/nexusapi/link/add/
 
 Method - POST
 
@@ -87,7 +87,7 @@ Parameters:
 
 #### Remove a download link from a mod entry
 
-Endpoint - https://arch.tdpain.net/api/nexusmod/link/remove/
+Endpoint - https://www.tdpain.net/nexusapi/link/remove/
 
 Method - POST
 
@@ -100,7 +100,7 @@ Parameters:
 
 #### Retrieve a download link for a mod entry
 
-Endpoint - https://arch.tdpain.net/api/nexusmod/link/select/
+Endpoint - https://www.tdpain.net/nexusapi/link/select/
 
 Method - POST
 
@@ -109,6 +109,34 @@ Returns - HTTP 200 on success, HTTP 404 if no entries exist
 Parameters:
 
 - `key` - **required**. Internal API authentication key.
+
+#### Set the mod's download state (progress)
+
+Endpoint - https://www.tdpain.net/nexusapi/dl/progress/
+
+Method - POST
+
+Returns - HTTP 200 on success, HTTP 404 if no entries exist with the specified `mod_id`
+
+Parameters:
+
+- `key` - **required**. Internal API authentication key.
+- `mod_id` - **required** and can be a number with a decimal point
+- `state` - **required**. Boolean to indicate the download state. True if download in progress, true if completed.
+
+#### Set the mod's download state (completion)
+
+Endpoint - https://www.tdpain.net/nexusapi/dl/complete/
+
+Method - POST
+
+Returns - HTTP 200 on success, HTTP 404 if no entries exist with the specified `mod_id`
+
+Parameters:
+
+- `key` - **required**. Internal API authentication key.
+- `mod_id` - **required** and can be a number with a decimal point
+- `state` - **required**. Boolean to indicate the download state. True if completed.
 
 ### Specifying a parameter as NULL
 
