@@ -1,7 +1,9 @@
 * [Specifying a parameter as NULL](https://github.com/Wea1thRS/Nexus/wiki/API-endpoints#specifying-a-parameter-as-null)
 * [Specifying a parameter as Boolean](https://github.com/Wea1thRS/Nexus/wiki/API-endpoints#specifying-a-parameter-as-boolean)
 
-Below are listed the endpoints for the internal API. Speak to Tom to obtain an API key.
+Below are listed the endpoints for the internal API.
+
+
 
 #### Create mod entry
 
@@ -71,21 +73,23 @@ Parameters:
 - `mod_id` - **required** and can be a number with a decimal point
 - `key` - **required**. Internal API authentication key.
 
-#### Set the mod's download state (progress)
+#### Get next mod to download (set download progress)
+
+*Determines the next entry in the mod database where `dl_progress` and `dl_completed` are both false, sets its `dl_progress` to true, and returns the mod and file ID.*
 
 Endpoint - https://www.tdpain.net/nexusapi/dl/progress/
 
 Method - POST
 
-Returns - HTTP 200 on success, HTTP 404 if no entries exist with the specified `mod_id`
+Returns - HTTP 200 on success, HTTP 404 if no entries exist that match the criteria defined above
 
 Parameters:
 
-- `key` - **required**. Internal API authentication key.
-- `mod_id` - **required** and can be a number with a decimal point
-- `state` - **required**. Boolean to indicate the download state. True if download in progress, true if completed.
+- `key` - **required**. Internal API authentication key
 
 #### Set the mod's download state (completion)
+
+*Sets `dl_completed` to the Boolean passed in `state`.*
 
 Endpoint - https://www.tdpain.net/nexusapi/dl/complete/
 
@@ -98,6 +102,8 @@ Parameters:
 - `key` - **required**. Internal API authentication key.
 - `mod_id` - **required** and can be a number with a decimal point
 - `state` - **required**. Boolean to indicate the download state. True if completed.
+
+
 
 ### Specifying a parameter as NULL
 
