@@ -1,6 +1,6 @@
 ### Purpose
 
-The purpose of the DataScraper is to build a database of mods from data retrieved the Nexus' API. It does this by retrieving data from that API and then sending it to the internal API for processing and storage.
+The purpose of the DataScraper is to build a database of mods from data retrieved the Nexus API. It does this by retrieving data from that API and then sending it to the internal API for processing and storage.
 
 ### Setup
 
@@ -11,15 +11,15 @@ In order to use the scraper for collecting mod data, you need to follow the belo
 2. Duplicate the file `settings.example.json` from the repository root and rename it `settings.json`. This is where all your credentials will be stored (the filename `settings.json` has been added to `.gitignore`). Fill in the fields as follows (if you are only using one Nexus API key, leave it in the array anyway):
 
    ```json
-   1. {
-          "api_key":["nexus API key one", 
-              "nexus API key two", 
-              "nexus API key three"],
-          "auth_key": "internal API authentication key (ask Tom)",
-          "api_url": "https://arch.tdpain.net/api/nexusmod/create/",
-          "game": "skyrim",
-          "range": [99142, 100250]
-      }
+   {
+       "api_key":["nexus API key one", 
+           "nexus API key two", 
+           "nexus API key three"],
+       "auth_key": "internal API authentication key (ask Tom)",
+       "api_url": "https://arch.tdpain.net/api/nexusmod/create/",
+       "game": "skyrim",
+       "range": [99142, 100250]
+   }
    ```
 
    `api_url` should remain unchanged. When selecting a game to use, put the game domain name in the `game` field, and add the mod ID range into the `range` section, as shown in the example.
