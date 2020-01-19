@@ -4,13 +4,15 @@ The purpose of the Downloader is to download mods from Nexusmods, upload them an
 
 ### Setup
 
-1. Ensure Rclone is in your PATH
+1. Install Python packages from `requirements.txt`
 
-2. Setup a remote for Nexusmods in Rclone
+2. Ensure Rclone is in your PATH
 
-3. Obtain one or more Nexusmods API keys from [https://www.nexusmods.com/users/myaccount?tab=api](https://www.nexusmods.com/users/myaccount?tab=api). Use the field named `Personal API Key`. If you wish to use more than one API key to avoid ratelimiting delays, you must register multiple Nexus accounts. Each account requires a unique email address.
+3. Setup a remote for Nexusmods in Rclone
 
-4. Duplicate the file `settings.example.json` from the repository root and rename it `settings.json`. This is where all your credentials will be stored (the filename `settings.json` has been added to `.gitignore`). Fill in the fields as follows (if you are only using one Nexus API key, leave it in the array anyway):
+4. Obtain one or more Nexusmods API keys from [https://www.nexusmods.com/users/myaccount?tab=api](https://www.nexusmods.com/users/myaccount?tab=api). Use the field named `Personal API Key`. If you wish to use more than one API key to avoid ratelimiting delays, you must register multiple Nexus accounts. Each account requires a unique email address.
+
+5. Duplicate the file `settings.example.json` from the repository root and rename it `settings.json`. This is where all your credentials will be stored (the filename `settings.json` has been added to `.gitignore`). Fill in the fields as follows (if you are only using one Nexus API key, leave it in the array anyway):
 
    ```json
    {
@@ -22,6 +24,7 @@ The purpose of the Downloader is to download mods from Nexusmods, upload them an
        "put your nexus api keys in this list here"
      ],
      "rclone": {
+       "enable": true,
        "remote_name": "target rclone remote",
        "directory": "downloads",
        "show_progress": false
@@ -30,8 +33,9 @@ The purpose of the Downloader is to download mods from Nexusmods, upload them an
    ```
 
    `endpoint` and `rclone`>`directory` should remain unchanged.
+   Even if `rclone`>`enable` is set to false, all fields in the `rclone` section must exist.
 
-5. Run the downloader. For the first mod the script tries to download, it will ask you what download server to use. After each run, you should check the `error.log` file the script creates to check if the script stopped prematurely, and if so, why.
+6. Run the downloader. For the first mod the script tries to download, it will ask you what download server to use. After each run, you should check the `error.log` file the script creates to check if the script stopped prematurely, and if so, why.
 
 ### Script rundown
 
